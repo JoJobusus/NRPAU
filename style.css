@@ -1,0 +1,688 @@
+:root {
+    --bg-color: #0b0b0d;
+    --panel-bg: #141416;
+    --block-bg: #1d1d21;
+    --input-bg: #09090a;
+    --accent-color: #ff5500;
+    --accent-hover: #ff7733;
+    --accent-dim: rgba(255, 85, 0, 0.12);
+    --text-main: #e2e2e6;
+    --text-muted: #8e8e93;
+    --border-color: #2c2c30;
+    --border-hover: #444448;
+}
+
+/* ===================== BASE ===================== */
+* { box-sizing: border-box; }
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    height: 100vh;
+}
+
+/* ===================== PANELS ===================== */
+.form-panel {
+    flex: 1;
+    background-color: var(--panel-bg);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    overflow-y: auto;
+    max-width: 580px;
+    min-width: 440px;
+}
+
+.form-panel h2 {
+    margin-top: 0;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.4em;
+}
+
+.cards-panel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.cards-panel h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* ===================== FORM SECTIONS ===================== */
+.form-section {
+    background-color: var(--block-bg);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.form-section h3 {
+    margin: 0 0 14px 0;
+    font-size: 1.05em;
+    color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.form-section h3::before { content: '◆'; color: var(--accent-color); font-size: 0.75em; }
+
+.form-group { margin-bottom: 12px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 0.82em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+input[type="file"] {
+    width: 100%;
+    padding: 9px 12px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.93em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.15);
+}
+
+textarea { resize: vertical; min-height: 65px; }
+
+kbd {
+    background: #2c2c30;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.8em;
+    font-family: monospace;
+}
+
+/* ===================== КАСТОМНЫЙ SELECT ===================== */
+.custom-select-wrapper { position: relative; }
+
+.custom-select-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.93em;
+    color: var(--text-main);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    user-select: none;
+}
+
+.custom-select-display:hover {
+    border-color: var(--border-hover);
+}
+
+.custom-select-display.open {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.15);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.cs-arrow {
+    color: var(--text-muted);
+    font-size: 1em;
+    transition: transform 0.2s;
+    pointer-events: none;
+}
+
+.custom-select-display.open .cs-arrow { transform: rotate(180deg); }
+
+.cs-value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.custom-select-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: #1a1a1e;
+    border: 1px solid var(--accent-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+
+.custom-select-dropdown.open { display: block; }
+
+.cs-option {
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 0.9em;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s;
+}
+.cs-option:last-child { border-bottom: none; }
+.cs-option:hover { background-color: var(--accent-dim); color: #fff; }
+
+.cs-group-label {
+    padding: 6px 12px;
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(255,85,0,0.06);
+    cursor: default;
+    pointer-events: none;
+    border-bottom: 1px solid var(--border-color);
+}
+.cs-group-label:hover { background: rgba(255,85,0,0.06); color: var(--accent-color); }
+
+/* Custom scrollbar for dropdown */
+.custom-select-dropdown::-webkit-scrollbar { width: 5px; }
+.custom-select-dropdown::-webkit-scrollbar-track { background: transparent; }
+.custom-select-dropdown::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+/* ===================== ТЕГИ ТЕХНИК ===================== */
+.autocomplete-wrapper { position: relative; }
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    min-height: 38px;
+    padding: 6px;
+    border: 1px dashed var(--border-color);
+    border-radius: 7px;
+    background: var(--input-bg);
+    transition: border-color 0.2s;
+}
+.tags-container:focus-within { border-color: var(--accent-color); }
+.tags-container:empty::before {
+    content: "Здесь появятся ваши техники...";
+    color: #444;
+    font-size: 0.88em;
+    padding-left: 4px;
+    line-height: 26px;
+}
+
+.jutsu-tag {
+    background-color: rgba(255, 85, 0, 0.12);
+    border: 1px solid rgba(255,85,0,0.4);
+    color: #ddd;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.82em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 280px;
+}
+.jutsu-tag-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.remove-tag {
+    cursor: pointer;
+    color: #ff5500;
+    font-weight: bold;
+    font-size: 1.1em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.remove-tag:hover { color: #ff3333; }
+
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: #1a1a1e;
+    border: 1px solid var(--accent-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    display: none;
+}
+
+.autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.88em;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s;
+    line-height: 1.4;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover { background-color: var(--accent-dim); }
+.autocomplete-item mark {
+    background: rgba(255,85,0,0.3);
+    color: #ff8844;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+.autocomplete-noresult { color: #666; font-style: italic; cursor: default; }
+.autocomplete-counter {
+    padding: 5px 12px;
+    font-size: 0.75em;
+    color: #555;
+    text-align: right;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===================== ГЕКСАГРАММА ===================== */
+.stats-flex { display: flex; gap: 15px; align-items: center; }
+.sliders-box { flex: 1; }
+.chart-box { width: 170px; height: 170px; flex-shrink: 0; }
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.85em;
+}
+.stat-row span:first-child { width: 72px; color: var(--text-muted); }
+.stat-row input[type="range"] { flex: 1; accent-color: var(--accent-color); margin: 0 8px; }
+.stat-val { width: 22px; text-align: right; font-weight: bold; color: var(--accent-color); }
+
+/* ===================== СЧЁТЧИК МИССИЙ ===================== */
+.mission-counter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mission-counter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 6px 8px;
+    transition: border-color 0.2s;
+}
+
+.mission-rank-badge {
+    font-size: 1.3em;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+.rank-d .mission-rank-badge { color: #888; }
+.rank-c .mission-rank-badge { color: #3a9a50; }
+.rank-b .mission-rank-badge { color: #2a7fd4; }
+.rank-a .mission-rank-badge { color: #c04040; }
+.rank-s .mission-rank-badge { color: #e6a800; }
+
+.rank-d:hover { border-color: #888; }
+.rank-c:hover { border-color: #3a9a50; }
+.rank-b:hover { border-color: #2a7fd4; }
+.rank-a:hover { border-color: #c04040; }
+.rank-s:hover { border-color: #e6a800; }
+
+.mission-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mission-btn {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border-color);
+    background: var(--block-bg);
+    color: var(--text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    padding: 0;
+}
+.mission-btn:hover { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+
+.mission-input {
+    width: 42px;
+    text-align: center;
+    background: var(--block-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 4px;
+    padding: 3px 2px;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+.mission-input::-webkit-inner-spin-button,
+.mission-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.mission-label {
+    font-size: 0.7em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mission-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+.mission-total-num {
+    font-size: 1.2em;
+    font-weight: 900;
+    color: var(--accent-color);
+}
+
+/* ===================== КНОПКА SUBMIT ===================== */
+button.submit-btn {
+    width: 100%;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.05em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.5px;
+}
+button.submit-btn:hover { background-color: var(--accent-hover); }
+button.submit-btn:active { transform: scale(0.99); }
+
+/* ===================== КАРТОЧКИ ===================== */
+.character-card {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+}
+
+.card-header-block {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 14px;
+}
+.card-avatar {
+    width: auto;              /* Ширина сама подстроится под фото */
+    height: auto;             /* Высота сама подстроится под фото */
+    min-width: 90px;          /* Заглушка не будет слишком узкой */
+    min-height: 100px;        /* Заглушка не будет слишком плоской */
+    max-width: 150px;         /* Максимальная ширина (чтобы горизонтальное фото не сломало карточку) */
+    max-height: 180px;        /* Максимальная высота (для высоких портретов) */
+    
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    
+    object-fit: cover;        /* Если фото упрется в лимиты, оно аккуратно заполнит рамку */
+    object-position: top center; /* Центрируем по лицу (верхней части фото) */
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Легкая тень для красоты */
+}
+.card-title-area { flex: 1; }
+.card-title-area h3 { margin: 0 0 4px 0; font-size: 1.6em; color: #fff; }
+.card-meta { font-size: 0.88em; color: var(--accent-color); font-weight: 600; margin-bottom: 7px; }
+.card-passport {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    font-size: 0.83em;
+    color: var(--text-muted);
+}
+
+.card-body-grid { display: grid; grid-template-columns: 1.1fr 1.9fr; gap: 18px; }
+
+.card-section-title {
+    margin: 0 0 7px 0;
+    font-size: 0.82em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.card-stats-box {
+    background: var(--input-bg);
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+}
+
+.card-subsection {
+    color: var(--text-muted);
+    font-size: 0.82em;
+    display: block;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.special-badge-box {
+    background-color: var(--block-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 0.9em;
+}
+.special-badge-box strong {
+    color: var(--accent-color);
+    display: block;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+.card-jutsu-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.card-jutsu-pill {
+    background: #22222a;
+    border: 1px solid #3a3a42;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 0.78em;
+    color: #ccc;
+}
+
+/* Миссии на карточке */
+.card-missions-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.card-mission-badge {
+    border: 1px solid;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.8em;
+}
+.card-mission-total {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+/* Статбары */
+.mini-stat-row { display: flex; align-items: center; font-size: 0.8em; margin-bottom: 4px; }
+.mini-stat-label { width: 70px; color: var(--text-muted); }
+.mini-stat-bar-bg { flex: 1; background: #2a2a2f; height: 5px; border-radius: 3px; overflow: hidden; margin: 0 8px; }
+.mini-stat-bar-fill { background: var(--accent-color); height: 100%; border-radius: 3px; }
+.mini-stat-num { width: 18px; font-weight: bold; text-align: right; color: #fff; font-size: 0.95em; }
+
+.delete-btn {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    z-index: 10;
+    transition: background 0.15s, color 0.15s;
+}
+.delete-btn:hover { background: #cc2222; color: white; border-color: #cc2222; }
+
+.empty-state {
+    text-align: center;
+    color: #555;
+    padding: 40px 20px;
+}
+.empty-icon { font-size: 3em; margin-bottom: 10px; }
+
+/* ===================== MEDIA ===================== */
+@media (max-width: 1100px) {
+    body { flex-direction: column; height: auto; }
+    .form-panel { max-width: 100%; min-width: unset; }
+    .card-body-grid { grid-template-columns: 1fr; }
+    .mission-counter-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+@media (max-width: 600px) {
+    body { padding: 12px; gap: 12px; }
+    .mission-counter-grid { grid-template-columns: repeat(3, 1fr); }
+    .card-body-grid { grid-template-columns: 1fr; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+}
+/* ===================== КАТАЛОГ ТЕХНИК (АККОРДЕОН) ===================== */
+.jutsu-catalog-wrapper {
+    margin-bottom: 10px;
+    position: relative; /* Важно для позиционирования списка */
+    user-select: none;
+}
+.jutsu-catalog-header {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: 0.2s;
+}
+.jutsu-catalog-header:hover { border-color: var(--border-hover); }
+.jutsu-catalog-header.open {
+    border-color: var(--accent-color);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.15);
+}
+.jc-arrow { transition: transform 0.2s; pointer-events: none; color: var(--text-muted); }
+.jutsu-catalog-header.open .jc-arrow { transform: rotate(180deg); color: var(--accent-color); }
+
+.jutsu-catalog-body {
+    display: none;
+    position: absolute; /* Выпадаем поверх других элементов */
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1a1a1e;
+    border: 1px solid var(--accent-color);
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    max-height: 280px;
+    overflow-y: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    z-index: 100; /* Перекрываем текстовое поле */
+}
+.jutsu-catalog-body.open { display: block; }
+
+/* Кастомный скролл для каталога */
+.jutsu-catalog-body::-webkit-scrollbar { width: 5px; }
+.jutsu-catalog-body::-webkit-scrollbar-track { background: transparent; }
+.jutsu-catalog-body::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+
+.jc-category { border-bottom: 1px solid #2c2c30; }
+.jc-category:last-child { border-bottom: none; }
+.jc-category-title {
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.3);
+    color: #ccc;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    transition: background 0.15s, color 0.15s;
+}
+.jc-category-title:hover { color: #fff; background: rgba(255,85,0,0.1); }
+.jc-items { display: none; padding: 5px 0; background: var(--input-bg); }
+.jc-items.open { display: block; }
+
+.jc-item {
+    padding: 7px 15px 7px 30px;
+    font-size: 0.85em;
+    cursor: pointer;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: background 0.15s, color 0.15s;
+}
+.jc-item:hover { color: #fff; background: var(--accent-dim); }
+.jc-item.selected { color: var(--accent-color); font-weight: 600; }
+.jc-item.selected::before {
+    content: '✓';
+    position: absolute;
+    left: 12px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.custom-jutsu-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.custom-jutsu-row input { flex: 1; margin: 0; }

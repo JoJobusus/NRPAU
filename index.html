@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор Персонажей Наруто РП</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="jutsu.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <div class="form-panel">
+        <h2>Редактор Персонажа</h2>
+        <form id="characterForm">
+
+            <div class="form-section">
+                <h3>Общая информация</h3>
+                <div class="form-group">
+                    <label>Имя / Прозвище</label>
+                    <input type="text" id="charName" required placeholder="Например: Учиха Саске">
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Возраст / Статус</label>
+                        <input type="text" id="charAge" placeholder="17 лет, Жив">
+                    </div>
+                    <div class="form-group">
+                        <label>Ранг шиноби</label>
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select-display" id="rankDisplay" data-target="charRank">
+                                <span class="cs-value">Выберите ранг...</span>
+                                <span class="cs-arrow">▾</span>
+                            </div>
+                            <div class="custom-select-dropdown" id="rankDropdown">
+                                <div class="cs-option" data-value="">— Не указан —</div>
+                                <div class="cs-option cs-group-label">Скрытая деревня</div>
+                                <div class="cs-option" data-value="Академист">🎓 Академист</div>
+                                <div class="cs-option" data-value="Генин">📜 Генин</div>
+                                <div class="cs-option" data-value="Чунин">🥋 Чунин</div>
+                                <div class="cs-option" data-value="Специальный Джонин">⚔️ Специальный Джонин</div>
+                                <div class="cs-option" data-value="Джонин">🔥 Джонин</div>
+                                <div class="cs-option" data-value="АНБУ">🎭 АНБУ</div>
+                                <div class="cs-option" data-value="Капитан АНБУ">🎭 Капитан АНБУ</div>
+                                <div class="cs-option cs-group-label">Особые статусы</div>
+                                <div class="cs-option" data-value="Нукенин (Отступник)">💀 Нукенин (Отступник)</div>
+                                <div class="cs-option" data-value="Нин-Ронин (Самостоятельный)">🗡️ Нин-Ронин</div>
+                                <div class="cs-option" data-value="Кагэ">👁️ Кагэ (Тень деревни)</div>
+                                <div class="cs-option" data-value="Легендарный шиноби">⭐ Легендарный шиноби</div>
+                                <div class="cs-option cs-group-label">Организации</div>
+                                <div class="cs-option" data-value="Акацуки — Член">🔴 Акацуки — Член</div>
+                                <div class="cs-option" data-value="Акацуки — Лидер">💍 Акацуки — Лидер</div>
+                                <div class="cs-option" data-value="Семь Мечей Тумана">🌊 Семь Мечей Тумана</div>
+                            </div>
+                            <input type="hidden" id="charRank" name="charRank">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Деревня / Организация</label>
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select-display" id="villageDisplay" data-target="charVillage">
+                                <span class="cs-value">Выберите аффилиацию...</span>
+                                <span class="cs-arrow">▾</span>
+                            </div>
+                            <div class="custom-select-dropdown" id="villageDropdown">
+                                <div class="cs-option" data-value="">— Не указана —</div>
+                                <div class="cs-option cs-group-label">Страна Огня</div>
+                                <div class="cs-option" data-value="Конохагакуре">🍃 Конохагакуре</div>
+                                <div class="cs-option cs-group-label">Страна Ветра</div>
+                                <div class="cs-option" data-value="Сунагакуре">🏜️ Сунагакуре</div>
+                                <div class="cs-option cs-group-label">Страна Воды</div>
+                                <div class="cs-option" data-value="Кирагакуре">🌊 Кирагакуре</div>
+                                <div class="cs-option cs-group-label">Страна Молнии</div>
+                                <div class="cs-option" data-value="Кумогакуре">⚡ Кумогакуре</div>
+                                <div class="cs-option cs-group-label">Страна Земли</div>
+                                <div class="cs-option" data-value="Ивагакуре">🪨 Ивагакуре</div>
+                                <div class="cs-option cs-group-label">Организации</div>
+                                <div class="cs-option" data-value="Акацуки">🔴 Акацуки</div>
+                                <div class="cs-option" data-value="Нет аффилиации (Одиночка)">🌑 Одиночка</div>
+                            </div>
+                            <input type="hidden" id="charVillage" name="charVillage">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Фото персонажа</label>
+                        <input type="file" id="charPhoto" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Гексаграмма Способностей</h3>
+                <div class="form-group">
+                    <label>Клан / Архетип (Пресет статов)</label>
+                    <div class="custom-select-wrapper">
+                        <div class="custom-select-display" id="clanDisplay" data-target="charClanTemplate">
+                            <span class="cs-value">Свой путь (Вручную)</span>
+                            <span class="cs-arrow">▾</span>
+                        </div>
+                        <div class="custom-select-dropdown" id="clanDropdown">
+                            <div class="cs-option cs-group-label">Свободный выбор</div>
+                            <div class="cs-option" data-value="custom">🎯 Свой путь (Вручную)</div>
+                            <div class="cs-option cs-group-label">Великие Кланы Конохи</div>
+                            <div class="cs-option" data-value="uchiha">👁️ Клан Учиха (Гендзюцу / Ниндзюцу)</div>
+                            <div class="cs-option" data-value="hyuga">👁️ Клан Хьюга (Тайдзюцу / Скорость)</div>
+                            <div class="cs-option" data-value="uzumaki">🌀 Клан Узумаки (Выносливость / Чакра)</div>
+                            <div class="cs-option" data-value="nara">🧠 Клан Нара (Интеллект / Тени)</div>
+                            <div class="cs-option" data-value="taijutsu">🥊 Мастер Тайдзюцу (Рок Ли)</div>
+                        </div>
+                        <input type="hidden" id="charClanTemplate" value="custom">
+                    </div>
+                </div>
+                <div class="stats-flex">
+                    <div class="sliders-box">
+                        <div class="stat-row"><span>Ниндзюцу</span><input type="range" id="statNin" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valNin">1</span></div>
+                        <div class="stat-row"><span>Тайдзюцу</span><input type="range" id="statTai" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valTai">1</span></div>
+                        <div class="stat-row"><span>Гендзюцу</span><input type="range" id="statGen" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valGen">1</span></div>
+                        <div class="stat-row"><span>Интеллект</span><input type="range" id="statInt" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valInt">1</span></div>
+                        <div class="stat-row"><span>Сила</span><input type="range" id="statStr" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valStr">1</span></div>
+                        <div class="stat-row"><span>Скорость</span><input type="range" id="statSpd" min="0" max="5" step="0.5" value="1"><span class="stat-val" id="valSpd">1</span></div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="statsRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Специализации и Техники</h3>
+                
+                <div class="form-group">
+                    <label>Природы чакры, Геномы и Стили боя</label>
+                    <div style="font-size: 0.75em; color: var(--text-muted); margin-bottom: 6px;">
+                        Выберите из каталога обобщенные свойства и стили вашего шиноби.
+                    </div>
+                    
+                    <div class="tags-container" id="selectedJutsuTags"></div>
+                    
+                    <div class="jutsu-catalog-wrapper" id="jutsuCatalog">
+                        <div class="jutsu-catalog-header" id="jutsuCatalogBtn">
+                            <span>📚 Открыть список специализаций</span>
+                            <span class="jc-arrow">▾</span>
+                        </div>
+                        <div class="jutsu-catalog-body" id="jutsuCatalogBody">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Конкретные техники (Ручной ввод)</label>
+                    <div style="font-size: 0.75em; color: var(--text-muted); margin-bottom: 6px;">
+                        Впишите названия дзюцу, которыми владеет персонаж (например: Огненный шар, Расенган...).
+                    </div>
+                    <textarea id="customJutsuList" placeholder="1. Теневое клонирование&#10;2. Водяной дракон&#10;3. Замена тела..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Летопись Миссий</h3>
+                <div class="mission-counter-grid">
+                    <div class="mission-counter-item rank-d">
+                        <div class="mission-rank-badge">D</div>
+                        <div class="mission-controls">
+                            <button type="button" class="mission-btn minus" data-rank="d">−</button>
+                            <input type="number" id="missionD" value="0" min="0" max="999" class="mission-input">
+                            <button type="button" class="mission-btn plus" data-rank="d">+</button>
+                        </div>
+                    </div>
+                    <div class="mission-counter-item rank-c">
+                        <div class="mission-rank-badge">C</div>
+                        <div class="mission-controls">
+                            <button type="button" class="mission-btn minus" data-rank="c">−</button>
+                            <input type="number" id="missionC" value="0" min="0" max="999" class="mission-input">
+                            <button type="button" class="mission-btn plus" data-rank="c">+</button>
+                        </div>
+                    </div>
+                    <div class="mission-counter-item rank-b">
+                        <div class="mission-rank-badge">B</div>
+                        <div class="mission-controls">
+                            <button type="button" class="mission-btn minus" data-rank="b">−</button>
+                            <input type="number" id="missionB" value="0" min="0" max="999" class="mission-input">
+                            <button type="button" class="mission-btn plus" data-rank="b">+</button>
+                        </div>
+                    </div>
+                    <div class="mission-counter-item rank-a">
+                        <div class="mission-rank-badge">A</div>
+                        <div class="mission-controls">
+                            <button type="button" class="mission-btn minus" data-rank="a">−</button>
+                            <input type="number" id="missionA" value="0" min="0" max="999" class="mission-input">
+                            <button type="button" class="mission-btn plus" data-rank="a">+</button>
+                        </div>
+                    </div>
+                    <div class="mission-counter-item rank-s">
+                        <div class="mission-rank-badge">S</div>
+                        <div class="mission-controls">
+                            <button type="button" class="mission-btn minus" data-rank="s">−</button>
+                            <input type="number" id="missionS" value="0" min="0" max="999" class="mission-input">
+                            <button type="button" class="mission-btn plus" data-rank="s">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-total-row">
+                    <span>Всего миссий:</span>
+                    <span id="missionTotal" class="mission-total-num">0</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Хроники</h3>
+                <div class="form-group">
+                    <label>Внешность, Характер и Биография</label>
+                    <textarea id="charBio" placeholder="Опишите историю персонажа..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Записать в Свиток Судеб</button>
+        </form>
+    </div>
+
+    <div class="cards-panel">
+        <h2>Реестр Шиноби</h2>
+        <div id="cardsContainer" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    </div>
+
+</body>
+</html>
